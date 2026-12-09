@@ -122,6 +122,9 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 #lb .n{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#ddd;font-size:13px;letter-spacing:.1em}
 
 /* 오시는 길 */
+.map{margin:26px 0 0;height:250px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--sage-l)}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.way .tip{display:block;margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--gold-l);font-size:13px;line-height:1.65}
 .venue{margin-top:24px;font:700 19px/1.4 var(--serif)}
 .addr{margin-top:6px;font-size:14px;color:var(--soft);word-break:keep-all}
 .tel{display:inline-block;margin-top:4px;font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -273,13 +276,11 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
   <p class="label rv">Invitation</p>
   <h2 class="rv d1">소중한 분들을 초대합니다</h2>
   <p class="greet rv d2">
-    서로 다른 길을 걸어온 두 사람이<br>
-    이제 같은 곳을 바라보며<br>
-    한 길을 함께 걸어가려 합니다.<br><br>
-    저희의 새로운 시작을<br>
-    가까이에서 지켜봐 주시고<br>
-    따뜻한 마음으로 축복해 주시면<br>
-    더없는 기쁨으로 간직하겠습니다.
+    결혼 장려 부부가 되는 게 꿈이었습니다.<br>
+    드디어 평생 짝꿍을 만나 함께합니다.<br><br>
+    그 시작이 되는 자리에<br>
+    귀한 걸음으로 오셔서<br>
+    축복해 주시고 지켜봐 주세요.
   </p>
   <div class="parents rv d3">
     <p>배인석 · 전영숙<span class="rel">의 장남</span><b>준수</b></p>
@@ -320,6 +321,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
 <section class="s" id="location">
   <p class="label rv">Location</p>
   <h2 class="rv d1">오시는 길</h2>
+  <div class="map rv d1"><iframe src="https://maps.google.com/maps?q=%EC%95%84%EC%9D%B4%EB%B2%A1%EC%8A%A4%EC%BB%A8%EB%B2%A4%EC%85%98%2C%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EB%AA%85%EC%8B%9C%20%EC%96%91%EC%A7%80%EB%A1%9C%2017&amp;hl=ko&amp;z=16&amp;output=embed" title="아이벡스컨벤션 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   <p class="venue rv d1">아이벡스컨벤션</p>
   <p class="addr rv d2">경기도 광명시 양지로 17 AK플라자 광명점 5층<br>(일직동 512-3)</p>
   <a class="tel rv d2" href="tel:028971002">Tel. 02-897-1002</a>
@@ -333,7 +335,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
     <div class="g rv">
       <h3><span><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg></span>대중교통 이용 시</h3>
       <dl>
-        <dt>지하철</dt><dd>1호선 광명역 1번 또는 3번 출구에서 도보 약 5분</dd>
+        <dt>지하철</dt><dd>1호선 광명역 1번 또는 3번 출구에서 도보 약 5분<span class="tip">광명역은 배차 간격이 길어 관악역에서 택시 이용(10분)을 추천드립니다.</span></dd>
         <dt>버스</dt><dd>광명역데시앙·일직동행정복지센터 정류장(14459) 하차, AK플라자 바로 앞</dd>
         <dt>KTX</dt><dd>KTX 광명역과 인접해 있어 지방에서 오시는 분들도 편리합니다</dd>
       </dl>
@@ -342,7 +344,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
       <h3><span><svg viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".7"/><circle cx="16.5" cy="13.5" r=".7"/></svg></span>자차 이용 시</h3>
       <dl>
         <dt>내비</dt><dd>‘경기 광명시 양지로 17’ 또는 ‘경기 광명시 일직동 512-3’</dd>
-        <dt>주차</dt><dd>AK플라자 주차장(B3~B8) 이용, 동시 3,200대 주차 가능</dd>
+        <dt>주차</dt><dd>AK플라자 주차장 B5 이용, 동시 3,200대 주차 가능</dd>
       </dl>
       <p class="warn">AK플라자, 어반브릭스, T타워, U타워가 주차장을 함께 사용합니다. 건물 진입 시 안내 표지판을 꼭 확인해 주세요.</p>
     </div>
