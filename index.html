@@ -133,8 +133,9 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 .map .mr{font-size:17px;fill:#555;letter-spacing:.06em;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .map .mg{font-size:16px;fill:#8a8a8a}
 .map .mx{font-size:15px;font-weight:700;fill:#fff}
-.map .mt{font-size:22px;font-weight:700;fill:#fff}
-.map .ms{font-size:16px;fill:#d6d6d6}
+.map .mt{font-size:21px;font-weight:700;fill:#fff}
+.map .ms{font-size:15.5px;fill:#d6d6d6}
+.map .evn{font-family:var(--serif);font-size:22px;font-weight:700;fill:#111}
 .way .tip{display:block;margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--gold-l);font-size:13px;line-height:1.65}
 .venue{margin-top:24px;font:700 19px/1.4 var(--serif)}
 .addr{margin-top:6px;font-size:14px;color:var(--soft);word-break:keep-all}
@@ -154,6 +155,15 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 .way li{padding-left:14px;position:relative;word-break:keep-all}
 .way li::before{content:"";position:absolute;left:2px;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .warn{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--gold-l);font-size:13.5px;line-height:1.7;word-break:keep-all}
+
+/* 엘리베이터 안내 */
+.ev-note{margin-top:18px;padding:18px 16px 15px;border:1px solid var(--line);border-radius:12px;background:#fcfcfa;text-align:left}
+.ev-note .k{font:500 11.5px/1 var(--sans);letter-spacing:.16em;color:var(--sage)}
+.ev-note .m{margin-top:11px;font:400 13.5px/1.8 var(--serif);word-break:keep-all}
+.ev-note .m em{font-style:normal;font-weight:700}
+.ev-note ul{margin-top:14px;list-style:none;display:grid;gap:9px}
+.ev-note li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;font-size:12.5px;line-height:1.65;word-break:keep-all;color:#33302c;font-weight:400}
+.ev-note li b{width:20px;height:20px;border:1px solid #c6c3bb;border-radius:3px;display:grid;place-items:center;font:700 11px/1 var(--serif);color:#3a3a3a;margin-top:1px}
 
 /* 안내 사항 */
 .info{margin:30px auto 0;max-width:340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -368,7 +378,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
 <section class="s" id="location">
   <p class="label rv">Location</p>
   <h2 class="rv d1">오시는 길</h2>
-  <div class="map rv d1"><svg viewBox="0 0 690 640" role="img" aria-label="약도: 덕안로를 사이에 두고 서쪽에 AK플라자 광명점(아이벡스컨벤션), 동쪽에 KTX·1호선 광명역이 있고, 북쪽은 신기로, 남쪽은 양지로입니다.">
+  <div class="map rv d1"><svg viewBox="0 0 690 640" role="img" aria-label="약도: 덕안로를 사이에 두고 서쪽에 AK플라자 광명점(아이벡스컨벤션), 동쪽에 KTX·1호선 광명역이 있고, 북쪽은 신기로, 남쪽은 양지로입니다. 건물 둘레에 엘리베이터 세 곳을 표시했습니다. 1번은 북쪽 야키토리 시소 옆, 2번은 서쪽 1층 농협·휴대폰매장 옆, 3번은 남쪽 금별맥주 옆 탑텐 좌측 통로입니다.">
   <defs>
     <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#9a9a9a" stroke-width="1.6"/></pattern>
   </defs>
@@ -410,17 +420,32 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
     <text x="548" y="128" text-anchor="middle" class="mg">코스트코</text>
   </g>
   <!-- 핀 + 말풍선 -->
-  <g transform="translate(262 330)">
+  <g transform="translate(262 360)">
     <path d="M0 0 C-5 -10 -17 -20 -17 -33 A17 17 0 0 1 17 -33 C17 -20 5 -10 0 0 Z" fill="#111"/>
     <circle cx="0" cy="-33" r="6.5" fill="#fff"/>
-    <rect x="-118" y="-118" width="236" height="62" rx="10" fill="#111"/>
-    <path d="M-8 -57 L0 -47 L8 -57 Z" fill="#111"/>
-    <text x="0" y="-90" text-anchor="middle" class="mt">아이벡스컨벤션</text>
-    <text x="0" y="-67" text-anchor="middle" class="ms">AK플라자 광명점 5층</text>
+    <rect x="-107" y="-114" width="214" height="58" rx="9" fill="#111"/>
+    <path d="M-8 -56 L0 -46 L8 -56 Z" fill="#111"/>
+    <text x="0" y="-86" text-anchor="middle" class="mt">아이벡스컨벤션</text>
+    <text x="0" y="-63" text-anchor="middle" class="ms">AK플라자 광명점 5층</text>
+  </g>
+  <!-- 엘리베이터 -->
+  <g class="ev">
+    <g transform="translate(270 208)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="1.7"/><text y="7.6" text-anchor="middle" class="evn">1</text></g>
+    <g transform="translate(188 344)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="1.7"/><text y="7.6" text-anchor="middle" class="evn">2</text></g>
+    <g transform="translate(238 460)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="1.7"/><text y="7.6" text-anchor="middle" class="evn">3</text></g>
   </g>
   <!-- 방위 -->
   <g transform="translate(640 590)"><path d="M0 -26 L9 4 L0 -3 L-9 4 Z" fill="#111"/><text x="0" y="26" text-anchor="middle" class="mb" style="font-size:18px">N</text></g>
 </svg></div>
+  <div class="ev-note rv d1">
+    <p class="k">엘리베이터 안내</p>
+    <p class="m">AK플라자 오픈은 10시&nbsp;30분이므로 대중교통 이용 하객은 약도의 엘리베이터를 이용해주세요.</p>
+    <ul>
+      <li><b>1</b><span>상가 내부-야키토리 시소 옆</span></li>
+      <li><b>2</b><span>상가 내부-1층 농협, 휴대폰매장 옆</span></li>
+      <li><b>3</b><span>외부 통로-탑텐 좌측 통로 금별맥주 옆</span></li>
+    </ul>
+  </div>
   <p class="venue rv d1">아이벡스컨벤션</p>
   <p class="addr rv d2">경기도 광명시 양지로 17 AK플라자 광명점 5층<br>(일직동 512-3)</p>
   <a class="tel rv d2" href="tel:028971002">Tel. 02-897-1002</a>
@@ -443,16 +468,9 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
       <h3><span><svg viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".7"/><circle cx="16.5" cy="13.5" r=".7"/></svg></span>자차 이용 시</h3>
       <dl>
         <dt>내비</dt><dd>‘경기 광명시 양지로 17’ 또는 ‘경기 광명시 일직동 512-3’</dd>
-        <dt>주차</dt><dd>AK플라자 주차장 B5 이용, 동시 3,200대 주차 가능</dd>
+        <dt>주차</dt><dd>AK플라자 주차장 B3 ~ B5 이용, 동시 3,200대 주차 가능</dd>
       </dl>
       <p class="warn">AK플라자, 어반브릭스, T타워, U타워가 주차장을 함께 사용합니다. 건물 진입 시 안내 표지판을 꼭 확인해 주세요.</p>
-    </div>
-    <div class="g rv">
-      <h3><span><svg viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M15 4h5v5"/></svg></span>홀 찾아오시는 법</h3>
-      <ul>
-        <li>AK플라자 내부에 있어 입구가 헷갈릴 수 있으니 ‘아이벡스컨벤션’ 표지판을 확인해 주세요.</li>
-        <li>5층 로비로 이동한 뒤 중앙 에스컬레이터를 이용해 올라오시면 됩니다.</li>
-      </ul>
     </div>
   </div>
 </section>
