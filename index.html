@@ -41,7 +41,7 @@ a{color:inherit}
 .frame{position:absolute;inset:0}
 /* 그림자는 필터 대신 같은 기하의 box-shadow 층으로 분리 — 클립 애니메이션 때마다 이미지 전체를 흐리는 비용을 없앤다 */
 .shade{position:absolute;pointer-events:none;opacity:0;box-shadow:0 14px 36px rgba(70,80,60,.17);will-change:opacity}
-.arch{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:0;contain:paint}
+.arch{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:0;contain:paint;isolation:isolate}
 .archIn{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
 .outline{position:absolute;border:1px solid var(--sage);opacity:.55;pointer-events:none}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;transform-origin:58% 60%;will-change:transform}
