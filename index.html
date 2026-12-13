@@ -40,8 +40,9 @@ a{color:inherit}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 .frame{position:absolute;inset:0}
 /* 그림자는 필터 대신 같은 기하의 box-shadow 층으로 분리 — 클립 애니메이션 때마다 이미지 전체를 흐리는 비용을 없앤다 */
-.shade{position:absolute;pointer-events:none;opacity:0;box-shadow:0 14px 36px rgba(70,80,60,.17)}
-.arch{position:absolute;inset:0;will-change:clip-path}
+.shade{position:absolute;pointer-events:none;opacity:0;box-shadow:0 14px 36px rgba(70,80,60,.17);will-change:opacity}
+.arch{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:0;contain:paint}
+.archIn{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
 .outline{position:absolute;border:1px solid var(--sage);opacity:.55;pointer-events:none}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;transform-origin:58% 60%;will-change:transform}
 .top-date{position:absolute;top:3.2svh;left:0;right:0;text-align:center;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--soft)}
@@ -183,7 +184,7 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 .end .cap .en{font:italic 400 28px/1.2 var(--en);margin-top:10px}
 footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
 
-.music{position:fixed;top:12px;right:max(12px,calc(50vw - 228px));width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08);display:grid;place-items:center;z-index:35;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.music{position:fixed;top:12px;right:max(12px,calc(50vw - 228px));width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08);display:grid;place-items:center;z-index:35}
 .music svg{width:18px;height:18px;stroke:var(--sage);fill:none;stroke-width:1.6;stroke-linecap:round}
 .music .eq{display:none;gap:2px;align-items:flex-end;height:16px}
 .music .eq i{width:3px;background:var(--sage);border-radius:2px;animation:eq 1s ease-in-out infinite}
@@ -238,7 +239,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
   .hint{animation:none}
   .music .eq i{animation:none;height:10px}
 }
-/* 참석 여부 (RSVP) */
+/* 참석 여부 전달 — 하단 시트 */
 #rsvpDlg{position:fixed;inset:0;z-index:45;display:none;align-items:flex-end;justify-content:center;background:rgba(24,23,20,.5)}
 #rsvpDlg.on{display:flex}
 #rsvpDlg .sheet{position:relative;width:100%;max-width:480px;max-height:92svh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;border-radius:20px 20px 0 0;padding:34px 26px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:sheetUp .38s cubic-bezier(.2,.8,.2,1)}
@@ -297,7 +298,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
 <!-- 1. 히어로 -->
 <header id="hero">
   <div class="stick">
-    <div class="frame"><div class="shade" id="shade" aria-hidden="true"></div><div class="arch" id="arch"><img alt="창가에 나란히 앉은 신랑 배준수와 신부 차다빈" id="heroImg" decoding="async"></div></div>
+    <div class="frame"><div class="shade" id="shade" aria-hidden="true"></div><div class="arch" id="arch"><div class="archIn" id="archIn"><img alt="창가에 나란히 앉은 신랑 배준수와 신부 차다빈" id="heroImg" decoding="async"></div></div></div>
     <div class="outline" id="outline" aria-hidden="true"></div>
     <p class="top-date" id="topDate">2027. 02. 13. SAT</p>
     <div class="names" id="names">
@@ -467,10 +468,9 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
   <p class="info-t rv d3">웰컴드링크와 포토부스를 마련했으니<br>편하게 이용해 주세요<svg class="heart" viewBox="0 0 24 24" role="img" aria-label="하트"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.5 5c2.2 0 3.7 1.3 5.5 3.3C13.8 6.3 15.3 5 17.5 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></p>
 </section>
 
-<!-- 5-2. 참석 여부 (RSVP) -->
+<!-- 5-2. 참석 여부 -->
 <section class="s" id="rsvp" style="padding-top:20px">
-  <p class="label rv">R.S.V.P</p>
-  <h2 class="rv d1">참석 여부를 알려 주세요</h2>
+  <h2 class="rv d1" style="margin-top:0">참석 여부를 알려 주세요</h2>
   <p class="addr rv d2" style="margin-top:14px">자리와 식사를 미리 준비하고자 합니다.<br>참석 여부를 남겨 주시면 큰 도움이 됩니다.</p>
   <button class="btn mt rv d3" id="rsvpOpen">
     <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7.5l8 6 8-6"/></svg>참석 여부 전달하기
@@ -518,7 +518,6 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
 <div id="rsvpDlg" role="dialog" aria-modal="true" aria-labelledby="rsvpT" aria-hidden="true">
   <div class="sheet">
     <button class="x" id="rsvpX" type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <p class="label">R.S.V.P</p>
     <h2 id="rsvpT">참석 여부 전달</h2>
     <p class="sub">배준수 · 차다빈 결혼식<br>2027년 2월 13일 토요일 오전 10시 · 아이벡스컨벤션</p>
     <form id="rsvpForm" novalidate>
@@ -544,9 +543,8 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
         </label>
         <fieldset class="f"><legend>식사 여부</legend>
           <div class="seg col">
-            <label><input type="radio" name="meal" value="식사함"><span>식사합니다</span></label>
-            <label><input type="radio" name="meal" value="식사 안 함(답례품)"><span>식사는 하지 않고 답례품만 받겠습니다</span></label>
-            <label><input type="radio" name="meal" value="미정"><span>아직 미정입니다</span></label>
+            <label><input type="radio" name="meal" value="식사합니다"><span>식사합니다</span></label>
+            <label><input type="radio" name="meal" value="식사 안합니다"><span>식사 안합니다</span></label>
           </div>
         </fieldset>
       </div>
@@ -635,15 +633,28 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv,.cal').forEach(el=>io.observe(el));
 
 /* 스크롤 연동 모션 — 프레임마다 레이아웃을 다시 읽지 않도록 측정값을 캐시한다 */
-const hero=$('hero'),arch=$('arch'),heroImg=$('heroImg'),names=$('names'),topDate=$('topDate'),hint=$('hint'),bar=$('bar'),marq=$('marq'),endImg=$('endImg'),end=$('end'),outline=$('outline'),shade=$('shade');
+const hero=$('hero'),arch=$('arch'),heroImg=$('heroImg'),names=$('names'),topDate=$('topDate'),hint=$('hint'),bar=$('bar'),marq=$('marq'),endImg=$('endImg'),end=$('end'),outline=$('outline'),shade=$('shade'),archIn=$('archIn'),stick=document.querySelector('#hero .stick');
 const sprigs=[...document.querySelectorAll('.sprig')];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 let vh=0,heroTop=0,heroRange=1,archW=1,archH=1,marqTop=0,marqH=0,endTop=0,endH=0,docH=1;
 const measure=()=>{
-  vh=innerHeight;
+  /* 세로 기준은 주소창이 오르내려도 변하지 않는 sticky 높이(100svh)를 쓴다 —
+     innerHeight를 쓰면 위로 스크롤해 주소창이 다시 나타날 때 값이 출렁여 아치가 튄다 */
+  vh=stick.clientHeight||innerHeight;
   const sy=pageYOffset,topEl=el=>el.getBoundingClientRect().top+sy;
   heroTop=topEl(hero);heroRange=Math.max(1,hero.offsetHeight-vh);
-  archW=arch.clientWidth||1;archH=arch.clientHeight||1;
+  archW=stick.clientWidth||innerWidth;archH=stick.clientHeight||innerHeight;
+  /* 사진은 창 크기와 무관하게 항상 히어로 전체 크기로 두고, 창만 줄이고 늘린다 */
+  archIn.style.width=archW+'px';archIn.style.height=archH+'px';
+  /* 카드 그림자는 처음(아치) 위치에 한 번만 배치하고, 스크롤 중에는 투명도만 바꾼다 —
+     매 프레임 36px 블러를 다시 래스터화하지 않도록 */
+  if(archW>1&&archH>1){
+    const r0=archW*.41;
+    shade.style.left=(archW*.09)+'px';shade.style.top=(archH*.09)+'px';
+    shade.style.width=(archW*.82)+'px';shade.style.height=(archH*.64)+'px';
+    shade.style.borderRadius=r0+'px '+r0+'px 4px 4px';
+    shade._c={};
+  }
   const mq=marq.parentElement;marqTop=topEl(mq);marqH=mq.offsetHeight;
   endTop=topEl(end);endH=end.offsetHeight;
   sprigs.forEach(s=>{
@@ -657,18 +668,26 @@ const sw=(el,prop,val,key)=>{const c=el._c||(el._c={});if(c[key]!==val){c[key]=v
 const applyHero=p=>{
   const e=1-Math.pow(1-p,2),q=1-e;
   const it=9*q,ib=27*q,w=archW,h=archH;
-  const r=(w*(1-it*2/100))/2*q;
-  const x=w*it/100,y=h*it/100,bw=w*(1-it*2/100),bh=h*(1-(it+ib)/100);
+  /* 정수 픽셀로 맞춰 창 테두리를 선명하게, 사진은 다시 샘플링되지 않게 한다 */
+  const x=Math.round(w*it/100),y=Math.round(h*it/100);
+  const bw=Math.round(w-x*2),bh=Math.round(h-y-Math.round(h*ib/100));
+  const r=bw/2*q;
   const rad=`${r}px ${r}px ${4*q}px ${4*q}px`;
-  sw(arch,'clipPath',`inset(${it}% ${it}% ${ib}% ${it}% round ${rad})`,'a');
-  sw(shade,'opacity','1','o');
-  sw(shade,'left',x+'px','l');sw(shade,'top',y+'px','t');
-  sw(shade,'width',bw+'px','w');sw(shade,'height',bh+'px','h');
-  sw(shade,'borderRadius',rad,'r');
-  sw(outline,'left',(x-9)+'px','l');sw(outline,'top',(y-9)+'px','t');
-  sw(outline,'width',(bw+18)+'px','w');sw(outline,'height',(bh+18)+'px','h');
-  sw(outline,'borderRadius',`${r+9}px ${r+9}px ${10*q}px ${10*q}px`,'r');
-  sw(outline,'opacity',(.55*clamp(1-p*3,0,1)).toFixed(3),'o');
+  /* 창(아치)은 위치·크기만 바꾸고, 안쪽 사진은 반대로 옮겨 제자리에 고정한다.
+     사진은 한 번만 그려진 레이어로 남아 매 프레임 다시 래스터화되지 않는다 */
+  sw(arch,'left',x+'px','l');sw(arch,'top',y+'px','t');
+  sw(arch,'width',bw+'px','w');sw(arch,'height',bh+'px','h');
+  sw(arch,'borderRadius',rad,'r');
+  sw(archIn,'transform',`translate(${-x}px,${-y}px)`,'t');
+  /* 그림자: 고정된 층의 투명도만 (진행 11% 안에 사라진다) */
+  sw(shade,'opacity',clamp(1-p*9,0,1).toFixed(3),'o');
+  /* 가는 테두리 선: 보이는 구간(진행 1/3 이전)에서만 따라간다 */
+  if(p<.34){
+    sw(outline,'left',(x-9)+'px','l');sw(outline,'top',(y-9)+'px','t');
+    sw(outline,'width',(bw+18)+'px','w');sw(outline,'height',(bh+18)+'px','h');
+    sw(outline,'borderRadius',`${r+9}px ${r+9}px ${10*q}px ${10*q}px`,'r');
+    sw(outline,'opacity',(.55*clamp(1-p*3,0,1)).toFixed(3),'o');
+  }else sw(outline,'opacity','0.000','o');
   sw(heroImg,'transform',`scale(${(1.12-.12*e).toFixed(4)})`,'t');
   const f=clamp(1-p*3,0,1);
   sw(names,'opacity',f.toFixed(3),'o');sw(names,'transform',`translateY(${(p*40).toFixed(2)}px)`,'t');
@@ -701,10 +720,16 @@ const draw=()=>{
 };
 let ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{draw();ticking=false})}},{passive:true});
-let rt=0;
+let rt=0,lastW=innerWidth,lastH=innerHeight;
 const remeasure=()=>{measure();draw()};
 const deferMeasure=()=>{clearTimeout(rt);rt=setTimeout(remeasure,150)};
-addEventListener('resize',deferMeasure,{passive:true});
+/* 폭이 그대로인 높이 변화(모바일 주소창이 내려갔다 올라오는 것)는 레이아웃과 무관하므로
+   다시 재지 않는다 — 위로 스크롤할 때 재측정·아치 재계산이 겹치지 않게 */
+addEventListener('resize',()=>{
+  const w=innerWidth,h=innerHeight;
+  if(w===lastW&&Math.abs(h-lastH)<130){lastH=h;return}
+  lastW=w;lastH=h;deferMeasure();
+},{passive:true});
 addEventListener('orientationchange',deferMeasure);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(deferMeasure);
 addEventListener('load',deferMeasure);
@@ -784,7 +809,7 @@ const stop=()=>{
 mBtn.addEventListener('click',()=>{mHint.classList.add('off');if(on)stop();else play().catch(()=>{setBtn(false);toast('이 브라우저에서는 음악을 재생할 수 없어요')})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 
-/* 참석 여부 (RSVP) — 청첩장 모달에서 입력받아 구글 폼으로 바로 전송 */
+/* 참석 여부 전달 — 청첩장 모달에서 입력받아 구글 폼으로 바로 전송 */
 const rsvpDlg=$('rsvpDlg'),rsvpForm=$('rsvpForm'),rErr=$('rsvpErr'),rMore=$('rsvpMore'),rGo=$('rsvpGo'),rDone=$('rsvpDone');
 const FORM_ACTION='https://docs.google.com/forms/d/e/1FAIpQLScGJpC06IT-9viZdNEnQfL10rKLCH0UmZPyDbJsAkTCgpfPKw/formResponse';
 const EF={name:'entry.912196187',side:'entry.385011147',attend:'entry.504829546',count:'entry.1878161270',meal:'entry.1329254236',msg:'entry.1677876931'};
