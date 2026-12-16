@@ -126,16 +126,7 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 
 /* 오시는 길 */
 .map{margin:26px 0 0;border-radius:14px;overflow:hidden;border:1px solid #d9d9d9;background:#fff}
-.map svg{display:block;width:100%;height:auto}
-.map text{font-family:var(--sans)}
-.map .ml{font-size:19px;fill:#222;font-weight:400}
-.map .mb{font-weight:700;font-size:21px;fill:#111}
-.map .mr{font-size:17px;fill:#555;letter-spacing:.06em;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
-.map .mg{font-size:16px;fill:#8a8a8a}
-.map .mx{font-size:15px;font-weight:700;fill:#fff}
-.map .mt{font-size:21px;font-weight:700;fill:#fff}
-.map .ms{font-size:15.5px;fill:#d6d6d6}
-.map .evn{font-family:var(--serif);font-size:22px;font-weight:700;fill:#111}
+.map img{display:block;width:100%;height:auto}
 .way .tip{display:block;margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--gold-l);font-size:13px;line-height:1.65}
 .venue{margin-top:24px;font:700 19px/1.4 var(--serif)}
 .addr{margin-top:6px;font-size:14px;color:var(--soft);word-break:keep-all}
@@ -380,72 +371,14 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
 <section class="s" id="location">
   <p class="label rv">Location</p>
   <h2 class="rv d1">오시는 길</h2>
-  <div class="map rv d1"><svg viewBox="0 0 690 640" role="img" aria-label="약도: 덕안로를 사이에 두고 서쪽에 AK플라자 광명점(아이벡스컨벤션), 동쪽에 KTX·1호선 광명역이 있고, 북쪽은 신기로, 남쪽은 양지로입니다. 건물 둘레에 엘리베이터 세 곳을 표시했습니다. 1번은 북쪽 야키토리 시소 옆, 2번은 서쪽 1층 농협·휴대폰매장 옆, 3번은 남쪽 금별맥주 옆 탑텐 좌측 통로입니다.">
-  <defs>
-    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#9a9a9a" stroke-width="1.6"/></pattern>
-  </defs>
-  <rect width="690" height="640" fill="#fff"/>
-  <!-- 광명역 부지 -->
-  <polygon points="413,200 645,200 464,640 237,640" fill="#f1f1f1" stroke="#bdbdbd" stroke-width="1.5"/>
-  <!-- 도로: 테두리(검정) 위에 흰 선을 얹어 이중선으로 -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#1f1f1f" stroke-width="11">
-      <path d="M190 0 L175 60 Q150 160 90 320 L60 400 L0 560"/>
-      <path d="M0 98 L393 214"/>
-      <path d="M0 377 L277 503"/>
-    </g>
-    <g stroke="#fff" stroke-width="6.5">
-      <path d="M190 0 L175 60 Q150 160 90 320 L60 400 L0 560"/>
-      <path d="M0 98 L393 214"/>
-      <path d="M0 377 L277 503"/>
-    </g>
-    <g stroke="#1f1f1f" stroke-width="16"><path d="M222 640 L478 0"/><path d="M466 640 L690 127"/></g>
-    <g stroke="#fff" stroke-width="10.5"><path d="M222 640 L478 0"/><path d="M466 640 L690 127"/></g>
-  </g>
-  <!-- 철도 -->
-  <path d="M414 640 L667 0" stroke="#1f1f1f" stroke-width="2.4"/>
-  <path d="M414 640 L667 0" stroke="#1f1f1f" stroke-width="10" stroke-dasharray="2 9"/>
-  <!-- AK플라자 (예식장 건물) -->
-  <polygon points="205,193 362,240 272,466 205,435" fill="url(#hatch)" stroke="#111" stroke-width="3"/>
-  <!-- 1번 출구 -->
-  <circle cx="404" cy="447" r="12" fill="#111"/><text x="404" y="453.5" class="mx" text-anchor="middle">1</text>
-  <text x="404" y="484" text-anchor="middle" class="ml">1번 출구</text>
-  <!-- 글자 -->
-  <g class="ml">
-    <text x="452" y="300" text-anchor="middle" class="mb">KTX 광명역</text>
-    <text x="452" y="326" text-anchor="middle">1호선 광명역</text>
-    <text x="418" y="112" text-anchor="middle" transform="rotate(-68.2 418 112)" class="mr">덕안로</text>
-    <text x="70" y="112" text-anchor="middle" transform="rotate(16.4 70 112)" class="mr">신기로</text>
-    <text x="78" y="398" text-anchor="middle" transform="rotate(24.4 78 398)" class="mr">양지로</text>
-    <text x="104" y="262" text-anchor="middle" transform="rotate(-69 104 262)" class="mr">오리로</text>
-    <text x="628" y="350" text-anchor="middle" transform="rotate(-67.6 628 350)" class="mr">광명역로</text>
-    <text x="548" y="128" text-anchor="middle" class="mg">코스트코</text>
-  </g>
-  <!-- 핀 + 말풍선 -->
-  <g transform="translate(262 360)">
-    <path d="M0 0 C-5 -10 -17 -20 -17 -33 A17 17 0 0 1 17 -33 C17 -20 5 -10 0 0 Z" fill="#111"/>
-    <circle cx="0" cy="-33" r="6.5" fill="#fff"/>
-    <rect x="-107" y="-114" width="214" height="58" rx="9" fill="#111"/>
-    <path d="M-8 -56 L0 -46 L8 -56 Z" fill="#111"/>
-    <text x="0" y="-86" text-anchor="middle" class="mt">아이벡스컨벤션</text>
-    <text x="0" y="-63" text-anchor="middle" class="ms">AK플라자 광명점 5층</text>
-  </g>
-  <!-- 엘리베이터 -->
-  <g class="ev">
-    <g transform="translate(270 208)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="1.7"/><text y="7.6" text-anchor="middle" class="evn">1</text></g>
-    <g transform="translate(188 344)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="1.7"/><text y="7.6" text-anchor="middle" class="evn">2</text></g>
-    <g transform="translate(238 460)"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="1.7"/><text y="7.6" text-anchor="middle" class="evn">3</text></g>
-  </g>
-  <!-- 방위 -->
-  <g transform="translate(640 590)"><path d="M0 -26 L9 4 L0 -3 L-9 4 Z" fill="#111"/><text x="0" y="26" text-anchor="middle" class="mb" style="font-size:18px">N</text></g>
-</svg></div>
+  <div class="map rv d1"><img src="map.jpg" width="1000" height="1098" alt="약도: 덕안로를 사이에 두고 서쪽에 AK플라자 광명점(아이벡스컨벤션), 동쪽에 KTX·1호선 광명역이 있고, 북쪽은 신기로, 남쪽은 양지로입니다. 건물 둘레에 엘리베이터 세 곳을 표시했습니다. 1번은 외부 통로 쪽 탑텐 좌측 통로 금별맥주 옆, 2번은 서쪽 1층 농협·휴대폰매장 옆, 3번은 북쪽 야키토리 시소 옆입니다." decoding="async"></div>
   <div class="ev-note rv d1">
     <p class="k">엘리베이터 안내</p>
     <p class="m">AK플라자 오픈은 10시&nbsp;30분이므로 대중교통 이용 하객은 약도의 엘리베이터를 이용해주세요.</p>
     <ul>
-      <li><b>1</b><span>상가 내부-야키토리 시소 옆</span></li>
+      <li><b>1</b><span>외부 통로-탑텐 좌측 통로 금별맥주 옆</span></li>
       <li><b>2</b><span>상가 내부-1층 농협, 휴대폰매장 옆</span></li>
-      <li><b>3</b><span>외부 통로-탑텐 좌측 통로 금별맥주 옆</span></li>
+      <li><b>3</b><span>상가 내부-야키토리 시소 옆</span></li>
     </ul>
   </div>
   <p class="venue rv d1">아이벡스컨벤션</p>
@@ -624,7 +557,7 @@ const G=[
 /* 처음에는 3열 3줄(9장)만 보여 주고, '사진 더보기'를 누르면 나머지를 펼친다 */
 const SHOW=9;
 const real=G.map(([k,alt])=>({src:IMG[k],alt}));
-$('gal').innerHTML=G.map(([k,alt,w],i)=>`<div class="t rv${w?' wide':''}${i>=SHOW?' more':''}"><button data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${IMG[k]}" alt="${alt}" loading="lazy" decoding="async"></button></div>`).join('');
+$('gal').innerHTML=G.map(([k,alt,w],i)=>`<div class="t rv${w?' wide':''}${i>=SHOW?' more':''}"><button data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${IMG[k]}" alt="${alt}" decoding="async"></button></div>`).join('');
 $('more').addEventListener('click',()=>{const g=$('gal'),open=g.classList.toggle('all');const b=$('more');b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'사진 접기':'사진 더보기';if(!open)$('gallery').scrollIntoView({behavior:reduce?'auto':'smooth'});measure();setTimeout(draw,50)});
 
 /* 달력 2027년 2월 (1일 = 월요일) */
