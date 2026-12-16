@@ -139,6 +139,7 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 .way .tip{display:block;margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--gold-l);font-size:13px;line-height:1.65}
 .venue{margin-top:24px;font:700 19px/1.4 var(--serif)}
 .addr{margin-top:6px;font-size:14px;color:var(--soft);word-break:keep-all}
+.addr strong{font-weight:600;color:var(--ink)}
 .tel{display:inline-block;margin-top:4px;font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
 .maps{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .maps .btn{padding:0 6px;border-radius:10px}
@@ -151,6 +152,7 @@ h2{margin-top:10px;font:700 21px/1.4 var(--serif);letter-spacing:.02em}
 .way dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;line-height:1.7}
 .way dt{font-weight:500;color:var(--sage);white-space:nowrap}
 .way dd{word-break:keep-all}
+.way dd .pk-note{display:block;margin-top:2px}
 .way ul{list-style:none;font-size:14px;line-height:1.7;display:grid;gap:6px}
 .way li{padding-left:14px;position:relative;word-break:keep-all}
 .way li::before{content:"";position:absolute;left:2px;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
@@ -447,7 +449,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
     </ul>
   </div>
   <p class="venue rv d1">아이벡스컨벤션</p>
-  <p class="addr rv d2">경기도 광명시 양지로 17 AK플라자 광명점 5층<br>(일직동 512-3)</p>
+  <p class="addr rv d2">경기도 광명시 양지로 17 <strong>AK플라자 광명점 5층</strong><br>(일직동 512-3)</p>
   <a class="tel rv d2" href="tel:028971002">Tel. 02-897-1002</a>
   <div class="maps rv d3">
     <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%EB%B2%A1%EC%8A%A4%EC%BB%A8%EB%B2%A4%EC%85%98">네이버 지도</a>
@@ -468,7 +470,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
       <h3><span><svg viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".7"/><circle cx="16.5" cy="13.5" r=".7"/></svg></span>자차 이용 시</h3>
       <dl>
         <dt>내비</dt><dd>‘경기 광명시 양지로 17’ 또는 ‘경기 광명시 일직동 512-3’</dd>
-        <dt>주차</dt><dd>AK플라자 주차장 B3 ~ B5 이용, 동시 3,200대 주차 가능</dd>
+        <dt>주차</dt><dd>AK플라자 주차장 B3 ~ B5 이용, 동시 3,200대 주차 가능<span class="pk-note">IVEX 기둥 근처 주차 후 엘리베이터 이용 시 컨벤션 로비 바로 도착</span></dd>
       </dl>
       <p class="warn">AK플라자, 어반브릭스, T타워, U타워가 주차장을 함께 사용합니다. 건물 진입 시 안내 표지판을 꼭 확인해 주세요.</p>
     </div>
@@ -580,6 +582,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:11.5px;color:#aaa}
   </div>
 </div>
 <div id="toast" role="status"></div>
+<audio id="bgm" src="bgm.m4a" preload="metadata" loop></audio>
 <button class="music" id="music" aria-label="배경음악 켜기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <span id="mHint" class="off" aria-hidden="true">배경음악 켜기</span>
 
@@ -779,57 +782,30 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));sx=null});
 
-/* 배경음악: 브라우저가 직접 연주하는 오리지널 곡 (C장조, 116BPM, 밝고 경쾌한 8마디 반복) */
-const mBtn=$('music'),mHint=$('mHint');let ac=null,master,bus,dry,noiseBuf,on=false,sched=null,nextT=0,step=0;
-const mtof=m=>440*Math.pow(2,(m-69)/12);
-const ROOT=[48,43,45,41,48,43,41,43];
-const CHORD=[[60,64,67],[59,62,67],[57,60,64],[57,60,65],[60,64,67],[59,62,67],[57,60,65],[59,62,67]];
-const MEL=[[76,0,79,0,84,0,79,76],[74,0,79,0,83,81,79,0],[76,0,72,0,76,79,81,0],[77,76,74,72,74,0,0,0],[76,0,79,0,84,0,86,84],[83,0,79,0,74,0,79,0],[81,0,77,0,72,74,77,81],[79,0,74,0,79,0,0,0]];
-const EI=60/116/2;
-const PLUCK=[[1,'triangle',1],[2,'sine',.25]],BELL=[[1,'sine',1],[3,'sine',.18],[4.2,'sine',.06]],BASS=[[1,'triangle',1],[1,'sine',.6]];
-const tone=(m,t,vel,dur,parts)=>{
-  const f=mtof(m),g=ac.createGain();
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  for(const [h,type,amp] of parts){const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.value=f*h;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.05)}
-  g.connect(bus);
-};
-const shaker=(t,vel)=>{
-  const src=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();
-  src.buffer=noiseBuf;hp.type='highpass';hp.frequency.value=7000;
-  g.gain.setValueAtTime(vel,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
-  src.connect(hp);hp.connect(g);g.connect(dry);src.start(t);src.stop(t+.1);
-};
-const setup=ctx=>{
-  ac=ctx||new (window.AudioContext||window.webkitAudioContext)();
-  master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;lp.connect(master);
-  const rv=ac.createConvolver(),len=Math.floor(ac.sampleRate*1.8),buf=ac.createBuffer(2,len,ac.sampleRate);
-  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
-  rv.buffer=buf;const wet=ac.createGain();wet.gain.value=.18;rv.connect(wet);wet.connect(master);
-  bus=ac.createGain();bus.connect(lp);bus.connect(rv);
-  dry=ac.createGain();dry.connect(master);
-  noiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.12),ac.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-};
-const tickM=horizon=>{const end=horizon??ac.currentTime+.3;while(nextT<end){
-  const bar=Math.floor(step/8)%8,e=step%8,t=nextT;
-  if(e===0||e===4)tone(ROOT[bar],t,.16,.4,BASS);
-  if(e===6)tone(ROOT[bar]+7,t,.12,.3,BASS);
-  if(e===0||e===3||e===6)CHORD[bar].forEach((m,i)=>tone(m,t+i*.012,.05,.32,PLUCK));
-  const m=MEL[bar][e];if(m)tone(m,t+.005,.11,.9,BELL);
-  shaker(t,e%2?.05:.022);
-  nextT+=EI;step++}};
+/* 배경음악: bgm.m4a — 버튼을 누르면 페이드인으로 재생 */
+const mBtn=$('music'),mHint=$('mHint'),bgm=$('bgm');
+let on=false,fadeT=null;
 const setBtn=v=>{on=v;mBtn.classList.toggle('on',v);mBtn.setAttribute('aria-pressed',v);mBtn.setAttribute('aria-label',v?'배경음악 끄기':'배경음악 켜기')};
+const fadeTo=(target,ms)=>{
+  clearInterval(fadeT);const from=bgm.volume,t0=Date.now();
+  fadeT=setInterval(()=>{
+    const p=Math.min(1,(Date.now()-t0)/ms);
+    bgm.volume=from+(target-from)*p;
+    if(p>=1)clearInterval(fadeT);
+  },40);
+};
 const play=async()=>{
-  if(!ac)setup();await ac.resume();
-  const t=ac.currentTime;nextT=t+.1;step=0;clearInterval(sched);sched=setInterval(()=>tickM(),30);tickM();
-  master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(.9,t+1.5);setBtn(true);
+  setBtn(true);bgm.volume=0;
+  try{await bgm.play();fadeTo(.85,1200)}catch(e){setBtn(false);bgm.volume=.85;throw e}
 };
 const stop=()=>{
-  setBtn(false);if(!ac)return;const t=ac.currentTime;
-  master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);
-  clearInterval(sched);setTimeout(()=>{if(!on)ac.suspend()},700);
+  setBtn(false);if(bgm.paused)return;
+  fadeTo(0,500);
+  setTimeout(()=>{if(!on)bgm.pause()},560);
 };
-mBtn.addEventListener('click',()=>{mHint.classList.add('off');if(on)stop();else play().catch(()=>{setBtn(false);toast('이 브라우저에서는 음악을 재생할 수 없어요')})});
+const mFail=()=>{setBtn(false);toast('음악을 불러오지 못했어요')};
+mBtn.addEventListener('click',()=>{mHint.classList.add('off');if(on)stop();else play().catch(mFail)});
+bgm.addEventListener('error',()=>{if(on||bgm.networkState===3)mFail()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 
 /* 참석 여부 전달 — 청첩장 모달에서 입력받아 구글 폼으로 바로 전송 */
